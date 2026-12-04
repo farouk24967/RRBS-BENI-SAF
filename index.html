@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="R.R.B.S, club de handball de Béni Saf : calendrier 2026/2027, résultats, équipe et inscription.">
+<meta property="og:title" content="R.R.B.S Handball Béni Saf">
+<meta property="og:image" content="photos/R.R.B.S.png">
+<title>R.R.B.S Handball Béni Saf</title>
+<link rel="icon" href="photos/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip"></a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#main"><img src="photos/logo.webp" alt="" width="52" height="52"><span><b>R.R.B.S</b><small lang="ar">الرائد الرياضي بني صاف</small></span></a>
+  <nav id="menu">
+    <a href="#calendrier" data-i="nCal"></a>
+    <a href="#equipe" data-i="nTeam"></a>
+    <a href="#actus" data-i="nNews"></a>
+    <a href="#club" data-i="nClub"></a>
+    <a href="#rejoindre" class="cta" data-i="nJoin"></a>
+  </nav>
+  <button id="lang" type="button">العربية</button>
+  <button id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i><i></i></button>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <svg class="court" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="zone" d="M150 600A360 360 0 0 1 510 240H690A360 360 0 0 1 1050 600"/>
+      <path class="free" d="M0 480C70 250 270 90 510 90H690C930 90 1130 250 1200 480"/>
+      <path class="seven" d="M565 170H635"/>
+    </svg>
+    <div class="wrap hero-grid">
+      <div>
+        <h1 data-i="h1"></h1>
+        <p data-i="lead"></p>
+        <div class="actions">
+          <a class="btn solid" href="#calendrier" data-i="seeCal"></a>
+          <a class="btn line" href="#rejoindre" data-i="join"></a>
+        </div>
+      </div>
+      <img class="crest" src="photos/logo.webp" alt="Écusson du R.R.B.S Handball Club" width="420" height="420">
+    </div>
+    <div class="wrap"><article class="board" id="next" aria-live="polite"></article></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="ticker"></div></div>
+
+  <section id="calendrier" class="band">
+    <div class="wrap">
+      <h2 data-i="calTitle"></h2>
+      <div class="stats" id="stats"></div>
+      <div class="tools">
+        <div class="seg" role="group" id="filters">
+          <button type="button" data-f="all" aria-pressed="true" data-i="all"></button>
+          <button type="button" data-f="home" aria-pressed="false" data-i="home"></button>
+          <button type="button" data-f="away" aria-pressed="false" data-i="away"></button>
+        </div>
+        <input id="search" type="search">
+      </div>
+      <ol class="fixtures" id="fixtures"></ol>
+    </div>
+  </section>
+
+  <section id="equipe" class="band dark">
+    <div class="wrap">
+      <h2 data-i="teamTitle"></h2>
+      <p class="intro" data-i="teamIntro"></p>
+      <div class="team-grid">
+        <div class="half" id="half"></div>
+        <div class="role" id="role" aria-live="polite"></div>
+      </div>
+      <div class="players" id="players"></div>
+    </div>
+  </section>
+
+  <section id="actus" class="band">
+    <div class="wrap">
+      <h2 data-i="newsTitle"></h2>
+      <div class="news" id="news"></div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section id="club" class="band sky">
+    <div class="wrap">
+      <h2 data-i="clubTitle"></h2>
+      <p class="intro" data-i="clubText"></p>
+      <dl class="facts">
+        <div><dt class="count" data-to="2016">2016</dt><dd data-i="f1"></dd></div>
+        <div><dt class="count" data-to="12">12</dt><dd data-i="f2"></dd></div>
+        <div><dt class="count" data-to="6">6</dt><dd data-i="f3"></dd></div>
+      </dl>
+      <p><strong data-i="gym"></strong> <a id="map" target="_blank" rel="noopener" data-i="mapLink"></a></p>
+    </div>
+  </section>
+
+  <section id="rejoindre" class="band">
+    <div class="wrap narrow">
+      <h2 data-i="joinTitle"></h2>
+      <p class="intro" data-i="joinIntro"></p>
+      <form id="form">
+        <label><span data-i="fName"></span><input name="nom" required autocomplete="name"></label>
+        <label><span data-i="fAge"></span><input name="age" type="number" min="5" max="60" required></label>
+        <label><span data-i="fTel"></span><input name="tel" type="tel" required autocomplete="tel" pattern="[0-9+ ]{9,15}"></label>
+        <label><span data-i="fPos"></span><select name="poste" id="poste"></select></label>
+        <button class="btn solid" data-i="fSend"></button>
+      </form>
+      <div id="sent" hidden>
+        <p id="sentMsg" role="status"></p>
+        <textarea id="msg" rows="5" readonly></textarea>
+        <div class="actions">
+          <a class="btn solid fb" target="_blank" rel="noopener" data-i="openFb"></a>
+          <a class="btn line" id="wa" target="_blank" rel="noopener" data-i="waShare"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="photos/logo.webp" alt="" width="80" height="80" loading="lazy">
+    <p class="motto">Together we fight for victory</p>
+    <a class="btn line fb" target="_blank" rel="noopener" data-i="follow"></a>
+    <p><small data-i="rights"></small></p>
+  </div>
+</footer>
+
+<dialog id="lightbox"><img alt=""><form method="dialog"><button class="btn line">✕</button></form></dialog>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
