@@ -16,6 +16,7 @@ const T = {
   copied:"Demande copiée. Collez-la dans un message au club : elle n'est pas encore envoyée.", copy:"Copiez ce texte et envoyez-le au club : il n'est pas encore envoyé.",
   rights:"R.R.B.S Handball Béni Saf. Site réalisé par Farouk.", next:"Prochain match", round:"Journée", tbc:"Date à confirmer", live:"Coup d'envoi passé, résultat à venir",
   rest:"R.R.B.S exempt", done:"Saison terminée", d:"jours", h:"heures", m:"min", s:"s", played:"joués", won:"victoires", drawn:"nuls", lost:"défaites",
+  rankTitle:"Classement", rankNote:"Calculé à partir des résultats saisis. Les matchs entre les autres équipes sont ajoutés au fur et à mesure.", team:"Équipe", cols:["J","G","N","P","BP","BC","Diff","Pts"],
   cal:"Ajouter à mon agenda", none:"Aucun match ne correspond à cette recherche.", dom:"Domicile", ext:"Extérieur", noPlayers:"L'effectif sera bientôt présenté." },
  ar: { skip:"انتقل إلى المحتوى", nCal:"الرزنامة", nTeam:"الفريق", nNews:"الأخبار", nClub:"النادي", nJoin:"التسجيل",
   h1:"كرة اليد في بني صاف", lead:"الرائد الرياضي بني صاف يدافع عن ألوان المدينة. تابعوا موسم 2026 / 2027 وشجعونا.",
@@ -29,6 +30,7 @@ const T = {
   copied:"تم نسخ الطلب. ألصقه في رسالة إلى النادي، فهو لم يُرسل بعد.", copy:"انسخ هذا النص وأرسله إلى النادي، فهو لم يُرسل بعد.",
   rights:"الرائد الرياضي بني صاف لكرة اليد. إنجاز فاروق.", next:"المباراة القادمة", round:"الجولة", tbc:"التاريخ يحدد لاحقا", live:"انطلقت المباراة، النتيجة لاحقا",
   rest:"الفريق معفى", done:"انتهى الموسم", d:"أيام", h:"ساعات", m:"دقائق", s:"ثوان", played:"لعبت", won:"فوز", drawn:"تعادل", lost:"خسارة",
+  rankTitle:"الترتيب", rankNote:"يُحسب من النتائج المسجلة. تُضاف مباريات الفرق الأخرى تدريجيا.", team:"الفريق", cols:["ل","ف","ت","خ","له","عليه","فارق","نقاط"],
   cal:"أضف إلى التقويم", none:"لا توجد مباراة مطابقة.", dom:"داخل الديار", ext:"خارج الديار", noPlayers:"سيتم تقديم التشكيلة قريبا." }
 };
 const POS = {
@@ -45,6 +47,7 @@ try { lang = localStorage.getItem("rrbs-lang") === "ar" ? "ar" : "fr"; } catch {
 const t = k => T[lang][k];
 const when = d => new Date(d).toLocaleString(lang === "ar" ? "ar-DZ" : "fr-FR", { weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
 const nextMatch = () => C.matchs.find(m => m.adv && !m.score);
+const lg = n => C.logos[n] ? `<img class="tl" src="${C.logos[n]}" alt="" loading="lazy">` : `<span class="tl ph">${esc(n).slice(0,1)}</span>`;
 const sides = m => m.dom ? ["R.R.B.S", m.adv] : [m.adv, "R.R.B.S"];
 
 function board() {
@@ -52,7 +55,7 @@ function board() {
   if (!m) { $("#next").innerHTML = `<p class="meta">${t("done")}</p>`; return; }
   const [a, b] = sides(m);
   $("#next").innerHTML = `<p class="meta">${t("next")}, ${t("round")} ${m.j}, ${t(m.dom ? "dom" : "ext")}</p>
-   <div class="versus"><bdi>${esc(a)}</bdi><em>VS</em><bdi>${esc(b)}</bdi></div><div id="count"></div>`;
+   <div class="versus"><span>${lg(a)}<bdi>${esc(a)}</bdi></span><em>VS</em><span>${lg(b)}<bdi>${esc(b)}</bdi></span></div><div id="count"></div>`;
   tick();
 }
 function tick() {
@@ -71,12 +74,23 @@ function fixtures() {
     if (!m.adv) return `<li class="fx rest"><span class="j">J${m.j}</span><span class="t">${t("rest")}</span></li>`;
     const [a, b] = sides(m), sc = m.score && (m.dom ? m.score : [m.score[1], m.score[0]]);
     return `<li class="fx ${m.dom ? "home" : ""}"><span class="j">J${m.j}</span>
-      <span class="t"><bdi>${esc(a)}</bdi> – <bdi>${esc(b)}</bdi><small>${m.date ? when(m.date) : t("tbc")}</small></span>
+      <span class="t">${lg(a)}<bdi>${esc(a)}</bdi> – <bdi>${esc(b)}</bdi>${lg(b)}<small>${m.date ? when(m.date) : m.score ? "" : t("tbc")}</small></span>
       <span class="tag">${t(m.dom ? "dom" : "ext")}</span>
       ${sc ? `<span class="score">${+sc[0]} – ${+sc[1]}</span>` : m.date ? `<button type="button" class="ics" data-j="${m.j}">${t("cal")}</button>` : ""}</li>`;
   }).join("") || `<li class="empty">${t("none")}</li>`;
   const p = C.matchs.filter(m => m.score), n = f => p.filter(m => f(m.score[0] - m.score[1])).length;
   $("#stats").innerHTML = p.length ? [[p.length, "played"], [n(d => d > 0), "won"], [n(d => d === 0), "drawn"], [n(d => d < 0), "lost"]].map(([v, k]) => `<span><b>${v}</b>${t(k)}</span>`).join("") : "";
+}
+function rank() {
+  const P = C.points, R = {}, row = n => R[n] ??= { n, j:0, g:0, e:0, p:0, bp:0, bc:0, pts:0 };
+  C.matchs.filter(m => m.adv).forEach(m => row("R.R.B.S") && row(m.adv));
+  const add = (a, b, [x, y]) => { [[a, x, y], [b, y, x]].forEach(([n, f, c]) => { const r = row(n);
+    r.j++; r.bp += f; r.bc += c; if (f > c) { r.g++; r.pts += P.v; } else if (f === c) { r.e++; r.pts += P.n; } else { r.p++; r.pts += P.d; } }); };
+  C.matchs.filter(m => m.adv && m.score).forEach(m => add(...sides(m), m.dom ? m.score : [m.score[1], m.score[0]]));
+  C.autres.forEach(m => add(m.a, m.b, m.score));
+  const rows = Object.values(R).sort((x, y) => y.pts - x.pts || (y.bp - y.bc) - (x.bp - x.bc) || y.bp - x.bp);
+  $("#rank").innerHTML = `<thead><tr><th>#</th><th>${t("team")}</th>${t("cols").map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map((r, i) => `<tr class="${r.n === "R.R.B.S" ? "us" : ""}"><td>${i + 1}</td><th scope="row">${lg(r.n)}<bdi>${esc(r.n)}</bdi></th><td>${r.j}</td><td>${r.g}</td><td>${r.e}</td><td>${r.p}</td><td>${r.bp}</td><td>${r.bc}</td><td>${r.bp - r.bc > 0 ? "+" : ""}${r.bp - r.bc}</td><td><b>${r.pts}</b></td></tr>`).join("") + "</tbody>";
 }
 function ics(j) {
   const m = C.matchs.find(x => x.j === j), f = d => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
@@ -110,7 +124,7 @@ function render() {
   $("#search").placeholder = t("search"); $("#search").setAttribute("aria-label", t("search"));
   $("#poste").innerHTML = `<option value="">${t("any")}</option>` + Object.entries(POS).map(([k, p]) => `<option value="${k}">${p[lang][0]}</option>`).join("");
   $("#sent").hidden = true;
-  board(); fixtures(); team(); news();
+  board(); fixtures(); rank(); team(); news();
 }
 
 $("#lang").onclick = () => { lang = lang === "fr" ? "ar" : "fr"; try { localStorage.setItem("rrbs-lang", lang); } catch {} render(); };

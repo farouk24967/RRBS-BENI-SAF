@@ -137,3 +137,19 @@ footer small{display:block;margin-top:24px;color:var(--sky)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .board p{max-width:none;margin:0}
+
+.sub{font-size:2rem;color:var(--navy);margin:40px 0 12px}
+.tablewrap{overflow-x:auto}
+#rank{width:100%;border-collapse:collapse;min-width:520px;font-variant-numeric:tabular-nums}
+#rank th,#rank td{padding:10px 8px;text-align:center;border-bottom:1px solid #cfe0f1}
+#rank thead th{background:var(--navy);color:#fff;font-weight:600}
+#rank tbody th{text-align:start;font:600 1.2rem var(--display)}
+#rank tr.us{background:#ffc81433;font-weight:600}
+.note{font-size:.9rem;color:#4a5d7a;margin-top:10px}
+
+.tl{width:28px;height:28px;object-fit:contain;display:inline-block;vertical-align:middle;margin-inline:6px;border-radius:50%}
+.tl.ph{background:var(--sky);color:var(--navy);font:800 .9rem/28px var(--display);text-align:center}
+.versus span{display:flex;flex-direction:column;align-items:center;gap:8px}
+.versus .tl{width:clamp(48px,10vw,84px);height:clamp(48px,10vw,84px);margin:0}
+.fx .t .tl{margin-inline:6px}
+#rank tbody th .tl{margin-inline:0 8px}

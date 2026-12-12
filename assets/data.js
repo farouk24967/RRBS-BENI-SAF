@@ -9,7 +9,7 @@ window.CLUB = {
      score : [buts RRBS, buts adversaire] après le match, ex. [28, 24]
      adv: null = RRBS exempt                                                  */
   matchs: [
-    { j: 1,  adv: "J.S.B. Senia",    dom: false, date: null, score: null },
+    { j: 1,  adv: "J.S.B. Senia",    dom: false, date: null, score: [14, 22] },
     { j: 2,  adv: "J.U. Reliz",      dom: true,  date: null, score: null },
     { j: 3,  adv: "R.A. Mosta",      dom: false, date: null, score: null },
     { j: 4,  adv: "A.C.S. Ali",      dom: true,  date: null, score: null },
@@ -24,6 +24,23 @@ window.CLUB = {
     { j: 13, adv: "RAJA S. Ali",     dom: false, date: null, score: null },
     { j: 14, adv: null,              dom: true,  date: null, score: null }
   ],
+
+  /* Points du classement : victoire / nul / défaite (à ajuster selon le règlement du championnat) */
+  points: { v: 3, n: 2, d: 1 },
+
+  /* Résultats des matchs ENTRE les autres équipes (pour le classement).
+     Ex. { j: 1, a: "R.A. Mosta", b: "J.U. Reliz", score: [25, 21] }   a = équipe à domicile */
+  autres: [
+    { j: 1, a: "J.U. Reliz",  b: "RAJA S. Ali", score: [24, 24] },
+    { j: 1, a: "M.C. Sebd",   b: "R.A. Mosta",  score: [44, 26] }
+  ],
+
+  /* Logos des équipes (ajouter les autres quand disponibles) */
+  logos: {
+    "R.R.B.S": "photos/logo.webp",
+    "J.U. Reliz": "photos/equipes/reliz.webp", "RAJA S. Ali": "photos/equipes/raja.webp",
+    "M.C. Sebd": "photos/equipes/sebd.webp",   "R.A. Mosta": "photos/equipes/mosta.webp"
+  },
 
   /* Ex. { num: 7, nom: "Prénom Nom", poste: "ag", photo: "photos/x.jpg" }
      postes : gb, ag, arg, dc, ard, ad, pv                                    */
