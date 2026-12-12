@@ -25,8 +25,8 @@ window.CLUB = {
     { j: 14, adv: null,              dom: true,  date: null, score: null }
   ],
 
-  /* Points du classement : victoire / nul / défaite (à ajuster selon le règlement du championnat) */
-  points: { v: 3, n: 2, d: 1 },
+  /* Points du classement : victoire / nul / défaite (2 / 1 / 0 confirmé par le club) */
+  points: { v: 2, n: 1, d: 0 },
 
   /* Résultats des matchs ENTRE les autres équipes (pour le classement).
      Ex. { j: 1, a: "R.A. Mosta", b: "J.U. Reliz", score: [25, 21] }   a = équipe à domicile */
@@ -39,7 +39,7 @@ window.CLUB = {
   logos: {
     "R.R.B.S": "photos/logo.webp",
     "J.U. Reliz": "photos/equipes/reliz.webp", "RAJA S. Ali": "photos/equipes/raja.webp",
-    "M.C. Sebd": "photos/equipes/sebd.webp",   "R.A. Mosta": "photos/equipes/mosta.webp"
+    "M.C. Sebd": "photos/equipes/sebd.webp", "A.C.S. Ali": "photos/equipes/acs.webp", "J.S.B. Senia": "photos/equipes/senia.webp",   "R.A. Mosta": "photos/equipes/mosta.webp"
   },
 
   /* Ex. { num: 7, nom: "Prénom Nom", poste: "ag", photo: "photos/x.jpg" }
