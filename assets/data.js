@@ -51,9 +51,9 @@ window.CLUB = {
     "J.S.B. Senia": { nom: "JSBS Senia", facebook: "https://www.facebook.com/share/g/1E1ERcPbET/", ville: "Es Sénia", villeAr: "السانية", wilaya: "Oran", lat: 35.6469, lon: -0.6192, fonde: 2004, couleur: "#13306b", couleur2: "#050d22", sure: true },
     "J.U. Reliz":   { facebook: "https://www.facebook.com/share/17j4VfgBKf/", nom: "C.S.A. J.U. Relizane", nomAr: "شباب جامعة غليزان", ville: "Relizane", villeAr: "غليزان", wilaya: "Relizane", lat: 35.7373, lon: 0.5558, couleur: "#3a3a3a", couleur2: "#0a0a0a", sure: true },
     "R.A. Mosta":   { facebook: "https://www.facebook.com/share/19yhqnTsYS/", nom: "Rapid Athletic Mostaganem", ville: "Mostaganem", villeAr: "مستغانم", wilaya: "Mostaganem", lat: 35.9315, lon: 0.0891, fonde: 2008, couleur: "#1649b5", couleur2: "#06173f", sure: true },
-    "A.C.S. Ali":   { facebook: "https://www.facebook.com/share/19qwYZewt1/", nom: "A.C. Sidi-Ali Hand Ball (ACSA)", nomAr: "أمل شباب سيدي علي", ville: "Sidi Ali", villeAr: "سيدي علي", wilaya: "Mostaganem", lat: 36.0961, lon: 0.4196, fonde: 2022, couleur: "#d79a14", couleur2: "#0d2f94", sure: false },
+    "A.C.S. Ali":   { facebook: "https://www.facebook.com/share/19qwYZewt1/", nom: "A.C. Sidi-Ali Hand Ball (ACSA)", nomAr: "أمل شباب سيدي علي", ville: "Sidi Ali", villeAr: "سيدي علي", wilaya: "Mostaganem", lat: 36.0961, lon: 0.4196, fonde: 2022, couleur: "#d79a14", couleur2: "#0d2f94", sure: true },
     "M.C. Sebd":    { facebook: "https://www.facebook.com/share/19QAvQ3mUZ/", nom: "MCS Sebdou Handball Club", nomAr: "مولودية سبدو", ville: "Sebdou", villeAr: "سبدو", wilaya: "Tlemcen", lat: 34.6389, lon: -1.3303, fonde: 1996, couleur: "#1f8a3a", couleur2: "#06260f", sure: true },
-    "RAJA S. Ali":  { facebook: "https://www.facebook.com/share/1CrExeDddR/", nom: "Raja Sidiali", ville: "Sidi Ali", villeAr: "سيدي علي", wilaya: "Mostaganem", lat: 36.0961, lon: 0.4196, fonde: 1999, couleur: "#d9a800", couleur2: "#2a2000", sure: false }
+    "RAJA S. Ali":  { facebook: "https://www.facebook.com/share/1CrExeDddR/", nom: "Raja Sidiali", ville: "Sidi Ali", villeAr: "سيدي علي", wilaya: "Mostaganem", lat: 36.0961, lon: 0.4196, fonde: 1999, couleur: "#d9a800", couleur2: "#2a2000", sure: true }
   },
 
   /* Ex. { num: 7, nom: "Prénom Nom", poste: "ag", photo: "photos/x.jpg" }
