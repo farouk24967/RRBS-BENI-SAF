@@ -10,7 +10,7 @@ window.CLUB = {
      adv: null = RRBS exempt                                                  */
   matchs: [
     { j: 1,  adv: "J.S.B. Senia",    dom: false, date: null, score: [14, 22] },
-    { j: 2,  adv: "J.U. Reliz",      dom: true,  date: null, score: null },
+    { j: 2,  adv: "J.U. Reliz",      dom: true,  date: null, score: [21, 22] },
     { j: 3,  adv: "R.A. Mosta",      dom: false, date: null, score: null },
     { j: 4,  adv: "A.C.S. Ali",      dom: true,  date: null, score: null },
     { j: 5,  adv: "M.C. Sebd",       dom: false, date: null, score: null },
@@ -32,7 +32,9 @@ window.CLUB = {
      Ex. { j: 1, a: "R.A. Mosta", b: "J.U. Reliz", score: [25, 21] }   a = équipe à domicile */
   autres: [
     { j: 1, a: "J.U. Reliz",  b: "RAJA S. Ali", score: [24, 24] },
-    { j: 1, a: "M.C. Sebd",   b: "R.A. Mosta",  score: [44, 26] }
+    { j: 1, a: "M.C. Sebd",   b: "R.A. Mosta",  score: [44, 26] },
+    { j: 2, a: "RAJA S. Ali", b: "R.A. Mosta",  score: [29, 17] },
+    { j: 2, a: "A.C.S. Ali",  b: "M.C. Sebd",   score: [34, 32] }
   ],
 
   /* Logos des équipes (ajouter les autres quand disponibles) */
