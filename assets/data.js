@@ -11,7 +11,7 @@ window.CLUB = {
   matchs: [
     { j: 1,  adv: "J.S.B. Senia",    dom: false, date: null, score: [14, 22] },
     { j: 2,  adv: "J.U. Reliz",      dom: true,  date: null, score: [21, 22] },
-    { j: 3,  adv: "R.A. Mosta",      dom: false, date: null, score: null },
+    { j: 3,  adv: "R.A. Mosta",      dom: false, date: null, score: [25, 27] },
     { j: 4,  adv: "A.C.S. Ali",      dom: true,  date: null, score: null },
     { j: 5,  adv: "M.C. Sebd",       dom: false, date: null, score: null },
     { j: 6,  adv: "RAJA S. Ali",     dom: true,  date: null, score: null },
@@ -34,7 +34,10 @@ window.CLUB = {
     { j: 1, a: "J.U. Reliz",  b: "RAJA S. Ali", score: [24, 24] },
     { j: 1, a: "M.C. Sebd",   b: "R.A. Mosta",  score: [44, 26] },
     { j: 2, a: "RAJA S. Ali", b: "R.A. Mosta",  score: [29, 17] },
-    { j: 2, a: "A.C.S. Ali",  b: "M.C. Sebd",   score: [34, 32] }
+    { j: 2, a: "A.C.S. Ali",  b: "M.C. Sebd",   score: [34, 32] },
+    { j: 3, a: "RAJA S. Ali", b: "A.C.S. Ali",  score: [26, 24] },
+    { j: 3, a: "J.U. Reliz",  b: "J.S.B. Senia",   score: [23, 24] }
+    
   ],
 
   /* Logos des équipes (ajouter les autres quand disponibles) */
